@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024-2025 Huawei Device Co., Ltd.
+ * Copyright (c) 2024-2026 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -99,6 +99,10 @@ const std::string PARAM_DELIVERY_WITH_INSTALL = "delivery-with-install";
 const std::string PARAM_APP_PATH = "app-path";
 const std::string PARAM_RPCID = "rpcid";
 const std::string PARAM_APPQF_PATH = "appqf-path";
+const std::string PARAM_LIBS = "libs";
+const std::string PARAM_CPU_ABIS = "cpu-abis";
+const std::string PARAM_UNPACKAPK = "unpackapk";
+const std::string PARAM_HAR_PATH = "har-path";
 const std::string PARAM_MAIN_MODULE_LIMIT = "main-module-limit";
 const std::string PARAM_NORMAL_MODULE_LIMIT = "normal-module-limit";
 const std::string PARAM_ATOMIC_SERVICE_ENTRY_SIZE_LIMIT = "atomic-service-entry-size-limit";

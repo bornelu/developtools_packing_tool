@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024-2025 Huawei Device Co., Ltd.
+ * Copyright (c) 2024-2026 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -34,6 +34,9 @@
 #include "res_packager.h"
 #include "version_normalize.h"
 #include "general_normalize.h"
+#include "unpacker.h"
+#include "hap_unpacker.h"
+#include "app_unpacker.h"
 
 namespace OHOS {
 namespace AppPackingTool {
@@ -145,7 +148,11 @@ int32_t ShellCommand::RunAsPackCommand()
 int32_t ShellCommand::RunAsUnpackCommand()
 {
     LOGI("RunAsUnpackCommand ");
-    return ERR_OK;
+    std::unique_ptr<Unpacker> unpacker = getUnpacker();
+    if (unpacker != nullptr) {
+        return unpacker->Unpack();
+    }
+    return ERR_INVALID_VALUE;
 }
 
 std::unique_ptr<Packager> ShellCommand::getPackager()
@@ -197,6 +204,23 @@ std::unique_ptr<Packager> ShellCommand::getPackager()
         return packager;
     }
     resultReceiver_.append("not support --mode: ").append(mode).append("\n");
+    return nullptr;
+}
+
+std::unique_ptr<Unpacker> ShellCommand::getUnpacker()
+{
+    std::string mode = parameterMap_[Constants::PARAM_MODE];
+    if (mode == Constants::MODE_HAP) {
+        std::unique_ptr<Unpacker> unpacker =
+            std::make_unique<HapUnpacker>(parameterMap_, resultReceiver_);
+        return unpacker;
+    } else if (mode == Constants::MODE_APP) {
+        std::unique_ptr<Unpacker> unpacker =
+            std::make_unique<AppUnpacker>(parameterMap_, resultReceiver_);
+        return unpacker;
+    }
+    // TODO: Add other unpackers (HspUnpacker, AppqfUnpacker, HarUnpacker)
+    resultReceiver_.append("not support unpack --mode: ").append(mode).append("\n");
     return nullptr;
 }
 } // namespace AppPackingTool
